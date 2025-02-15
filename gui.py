@@ -56,8 +56,8 @@ with st.sidebar:
     )
     st.markdown("---")
     st.write("Adjust Model Settings:")
-    temperature = st.slider("Temperature", 0.0, 1.0, 0.7, 0.1)
-    top_p = st.slider("Top-p Sampling", 0.0, 1.0, 0.9, 0.1)
+    temperature = st.slider("Creativity level", 0.0, 1.0, 0.7, 0.1)
+    top_p = st.slider("Response Variety", 0.0, 1.0, 0.9, 0.1)
     max_length = st.slider("Max Response Length", 100, 1000, 300, 50)
     st.markdown("---")
     uploaded_file = st.file_uploader("📂 Upload a PDF or DOCX document", type=["pdf", "docx"])
@@ -98,20 +98,17 @@ with chat_container:
                 unsafe_allow_html=True
             )
 
-# ---- Chat Input Fixed at Bottom ----
 st.markdown("---")
 user_query = st.text_input("Ask your question:", key="user_input", label_visibility="collapsed")
 send_button = st.button("Send", key="send_button_unique")
 
-# ---- Streaming Response Handler ----
 def stream_response(prompt, model, temperature, top_p, max_length):
     """
     Stream the response word-by-word in the Streamlit interface.
     """
-    placeholder = st.empty()  # Create a placeholder for live updates
-    response_text = ""  # Store generated response
+    placeholder = st.empty()  
+    response_text = ""  
 
-    # Stream response from the model
     for token in model.stream(prompt, temperature=temperature, top_p=top_p, max_length=max_length):
         response_text += token
         placeholder.markdown(
@@ -122,11 +119,11 @@ def stream_response(prompt, model, temperature, top_p, max_length):
             """, 
             unsafe_allow_html=True
         )
-        time.sleep(0.05)  # Add slight delay for smooth streaming effect
+        time.sleep(0.05) 
 
     return response_text
 
-# ---- Handle Query ----
+
 if send_button and user_query:
     st.session_state.chat_history.append({"role": "user", "content": user_query})
     
@@ -168,10 +165,10 @@ if send_button and user_query:
         
         conn.close()
     else:
-        # Fallback prompt without document context
+ 
         prompt = f"Question: {user_query}"
     
-    # Stream response directly
+
     response = stream_response(
         prompt=prompt,
         model=model,
@@ -184,6 +181,5 @@ if send_button and user_query:
     st.session_state["temp_user_input"] = ""
     st.rerun()
 
-# ---- Footer ----
 st.sidebar.markdown("---")
-st.sidebar.markdown("Developed by Simra Rizwan & Saad Ali")
+st.sidebar.markdown("Developed by Simra Rizwan & Aqib Riaz")
